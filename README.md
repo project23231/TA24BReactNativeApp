@@ -323,4 +323,10 @@ Europe/Tallinn regardless of the visitor's computer timezone. Prices are EUR.
 The schedule excludes cancelled/already started screenings and supports
 pagination, retries and empty results. The database must contain future
 screenings; the supplied ScreeningSeeder creates dates across the next 14 days.
-No booking or payment action is included in this feature.
+
+## KIN-8: Ticket purchase
+
+Select **Choose seats** from the schedule or a movie's upcoming screenings.
+Choose free seats, review the screening and total, and enter an email to
+confirm the test payment. The confirmation shows a booking reference.
+The checkout does not collect card details or charge money.

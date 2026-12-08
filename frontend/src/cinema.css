@@ -72,4 +72,22 @@ footer .brand { font-size: 21px; }
 .screening h2, .screening h3 { font-size: 21px; margin: 5px 0 8px; }
 .screening-copy .eyebrow { margin: 0; }
 .screening-price { text-align: right; font-size: 24px; font-weight: 700; }
+.screening-book { grid-column: 2 / -1; justify-self: end; }
+.checkout-screening { margin: 0 0 25px; }
+.checkout-screening h2, .checkout-screening p { margin: 4px 0; }
+.checkout-form { display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, 320px); gap: 24px; align-items: start; }
+.checkout-form fieldset { min-width: 0; margin: 0; border: 1px solid #333841; border-radius: 10px; padding: 18px; }
+.checkout-form legend { font-weight: 700; }
+.checkout-summary { padding: 22px; }
+.checkout-summary h2 { margin-top: 0; }
+.checkout-summary label, .checkout-summary input { display: block; width: 100%; }
+.checkout-summary input { padding: 9px 10px; border: 1px solid #4a505b; border-radius: 5px; background: #10151c; color: inherit; }
+.checkout-summary button { width: 100%; margin-top: 14px; }
+.seat-row { display: flex; gap: 12px; align-items: baseline; margin-top: 12px; }
+.seat-row > span { flex: 0 0 48px; color: #b9bec7; font-size: 13px; }
+.seat-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+.seat-button { min-width: 40px; min-height: 40px; padding: 4px 8px; background: #222832; color: #f5f3ef; border-color: #616d80; }
+.seat-button[aria-pressed=true], .seat-button:hover:not(:disabled) { background: #ddba68; color: #17191d; }
+.seat-button:disabled { text-decoration: line-through; }
+@media (max-width: 750px) { .checkout-form { grid-template-columns: minmax(0, 1fr); } .screening-book { justify-self: start; } }
 @media (max-width: 650px) { .schedule-controls { gap: 16px; padding: 18px; } .schedule-controls label { width: 100%; } .schedule-controls select { width: 100%; max-width: 100%; } .screening { grid-template-columns: 65px minmax(0, 1fr); gap: 18px; } .screening-price { grid-column: 2; text-align: left; font-size: 20px; } .screening-price > span { display: inline; margin-left: 9px; } .screening-time time { font-size: 23px; } }

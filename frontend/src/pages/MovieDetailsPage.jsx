@@ -40,6 +40,7 @@ export default function MovieDetailsPage({ id }) {
               <div className="screening-time"><time dateTime={screening.starts_at}>{cinemaTime(screening.starts_at)}</time><span>{cinemaDay(screening.starts_at)}</span></div>
               <div className="screening-copy"><p className="eyebrow">{screening.hall.cinema.city} · {screening.hall.cinema.name}</p><h3>{screening.hall.name}</h3><p className="muted">{screening.format} · {screening.language.toUpperCase()}{screening.subtitles && ` · Subtitles: ${screening.subtitles.toUpperCase()}`} · until {cinemaTime(screening.ends_at)}</p></div>
               <div className="screening-price">{new Intl.NumberFormat('en-IE', { style: 'currency', currency: 'EUR' }).format(Number(screening.price))}<span>per ticket</span></div>
+              <a className="button screening-book" href={`/screenings/${screening.id}/checkout`}>Choose seats</a>
             </article>
           ))}</div>}
       </>}
