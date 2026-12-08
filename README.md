@@ -123,22 +123,48 @@ Migrations create the tables and constraints.
 DatabaseSeeder runs the individual seeders in dependency order.
 
 The seeders create:
-- 100 cinemas with 2–3 halls each (Hall 1, Hall 2, ...)
+- 11 real cinemas in Tallinn, Tartu, Pärnu and Narva, each with three demo halls
 - 100 seats per hall (10 rows × 10 seats), inserted in one query per hall
-- 100 real genres and 100 real movies with their real genres
-  (lists in backend/database/data/genres.php and movies.php)
+- 100 genres and 110 real films, including Estonian titles and films from other countries
 - 100 users
-- 2–4 screenings per hall on one day within the next 14 days,
+- four screenings per demo hall on one day within the next 14 days,
   one after another with a 20-minute break, so they never overlap
 - one booking per screening
 - 1–4 tickets per booking, on free seats of the screening's hall
 
-Only the release year of the movies is real, the day is always 1 January.
-Cinemas, users and screenings are random demo data.
-Related records are created using existing database IDs.
+Film dates and runtimes come from [Wikidata](https://www.wikidata.org/wiki/Wikidata:Data_access).
+The catalog uses the earliest day-precision date available for the film's release
+year, which may be a festival or regional release. Film descriptions, genre tags
+and age ratings are curated for the project.
 
-Run the seeders once on a fresh database.
-They are not designed to be rerun on an already populated database.
+Venue names and street addresses come from the [PÖFF venue guide](https://poff.ee/en/about/cinemas-and-infodesks/),
+[Mustamäe Keskus](https://mustamaekeskus.ee/stores/apollo-kino/),
+[Ülemiste Keskus](https://www.ulemiste.ee/kauplus/apollo-kino/),
+[Lõunakeskus](https://astri.ee/lounakeskus/kuidas-tulla/),
+[Apollo Group](https://apollogroup.ee/en/kontaktid/) and
+[Visit Narva](https://visitnarva.ee/activities/astri-center/).
+Hall layouts, dates and times of screenings, prices, bookings and payments are demo data.
+
+Run the full seeder once on a fresh database. To load just the catalog into an existing
+database, run the following from the backend directory:
+
+```bash
+php artisan cinema:import-catalog
+```
+
+The command uses the bundled catalog offline. Add `--refresh-films` to fetch updated
+release dates and runtimes for its Wikidata IDs without an API key. The import fills
+empty poster URLs with [Stremio images](https://stremio.github.io/stremio-addon-guide/step3)
+matched by IMDb ID. It preserves existing movie IDs, posters and trailers. The browser
+loads each poster from the image host and shows a title card if an image is unavailable.
+
+If PHP on Windows has no CA bundle configured, set `WIKIDATA_CA_BUNDLE` in the
+backend `.env` to the absolute path of a trusted PEM bundle, such as the
+[Mozilla CA bundle provided by curl](https://curl.se/docs/caextract.html).
+
+For a local database seeded with the old Faker cinema names, run
+`php artisan cinema:import-catalog --replace-demo-cinemas`. This reassigns the old
+demo halls to the real venues and keeps their screenings, bookings and tickets.
 
 ### 4. Start Laravel
 

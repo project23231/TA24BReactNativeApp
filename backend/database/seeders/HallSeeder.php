@@ -12,11 +12,11 @@ class HallSeeder extends Seeder
     public function run(): void
     {
         foreach (Cinema::all() as $cinema) {
-            // 2-3 halls per cinema, named Hall 1, Hall 2, ... inside each cinema.
+            // Seat maps are fixtures, independent of the venue's real halls.
             Hall::factory()
-                ->count(fake()->numberBetween(2, 3))
+                ->count(3)
                 ->for($cinema)
-                ->sequence(fn (Sequence $sequence) => ['name' => 'Hall '.($sequence->index + 1)])
+                ->sequence(fn (Sequence $sequence) => ['name' => 'Demo hall '.($sequence->index + 1)])
                 ->create();
         }
     }

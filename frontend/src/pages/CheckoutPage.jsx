@@ -53,12 +53,13 @@ export default function CheckoutPage({ id }) {
     <section aria-labelledby="checkout-heading">
       <a className="back-link" href="/schedule">← Back to schedule</a>
       <h1 id="checkout-heading">{confirmation ? 'Booking confirmed' : 'Ticket purchase'}<span>.</span></h1>
+      <p className="intro">Demo screening and test payment.</p>
       {!confirmation && <LoadState loading={loading} error={loadError} retry={retry} label="Loading seats…" />}
       {error && <p className="notice error" role="alert">{error}</p>}
 
       {screening && <div className="checkout-screening">
         <h2>{screening.movie.title}</h2>
-        <p>{screening.hall.cinema.name} · {screening.hall.name}</p>
+        <p>{screening.hall.cinema.name} · {screening.hall.cinema.address} · {screening.hall.name}</p>
         <p className="muted"><time dateTime={screening.starts_at}>{cinemaDay(screening.starts_at)} · {cinemaTime(screening.starts_at)}</time> Tallinn time · {screening.format} · {screening.language.toUpperCase()}</p>
       </div>}
 

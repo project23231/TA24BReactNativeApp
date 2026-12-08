@@ -20,13 +20,11 @@ class ScreeningSeeder extends Seeder
             $startsAt = Carbon::today()
                 ->addDays(fake()->numberBetween(1, 14))
                 ->setTime(
-                    fake()->numberBetween(10, 13),
+                    fake()->numberBetween(10, 11),
                     fake()->randomElement([0, 15, 30, 45]),
                 );
 
-            $count = fake()->numberBetween(2, 4);
-
-            for ($i = 0; $i < $count; $i++) {
+            for ($i = 0; $i < 4; $i++) {
                 $screening = Screening::factory()
                     ->for($hall)
                     ->for($movies->random())

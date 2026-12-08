@@ -32,7 +32,7 @@ export default function MovieDetailsPage({ id }) {
             </div>
           </div>
         </div>
-        <h2 className="section-title">Upcoming screenings</h2>
+        <h2 className="section-title">Upcoming demo screenings</h2>
         {movie.screenings.length === 0
           ? <div className="notice"><h3>No upcoming screenings.</h3><p>This movie is not on the schedule right now. Check back soon.</p></div>
           : <div className="schedule-list">{movie.screenings.map((screening) => (
