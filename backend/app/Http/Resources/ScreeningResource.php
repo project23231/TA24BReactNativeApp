@@ -26,6 +26,7 @@ class ScreeningResource extends JsonResource
                     'id' => $this->hall->cinema->id,
                     'name' => $this->hall->cinema->name,
                     'city' => $this->hall->cinema->city,
+                    'address' => $this->hall->cinema->address,
                 ] : null,
             ]),
         ];

@@ -22,7 +22,7 @@ export default function SchedulePage() {
     <section aria-labelledby="schedule-heading">
       <p className="eyebrow">A time and a place for your next story</p>
       <h1 id="schedule-heading">Session schedule<span>.</span></h1>
-      <p className="intro">Find a screening that fits your day. All times are local to Tallinn.</p>
+      <p className="intro">Demo screenings at real cinemas. All times are local to Tallinn.</p>
       <div className="schedule-controls">
         <label>Date<input type="date" value={date} onChange={(event) => selectDate(event.target.value)} /></label>
         <label>Cinema<select value={cinema} disabled={cinemas.loading || !!cinemas.error} onChange={(event) => { setCinema(event.target.value); setPage(1) }}>
@@ -40,7 +40,7 @@ export default function SchedulePage() {
           : <div className="schedule-list">{screenings.data.data.map((screening) => (
             <article className="screening" key={screening.id}>
               <div className="screening-time"><time dateTime={screening.starts_at}>{cinemaTime(screening.starts_at)}</time><span>until {cinemaTime(screening.ends_at)}</span></div>
-              <div className="screening-copy"><p className="eyebrow">{screening.hall.cinema.city} · {screening.hall.cinema.name}</p><h2>{screening.movie.title}</h2><p className="muted">{screening.hall.name} · {screening.format} · {screening.language.toUpperCase()}{screening.subtitles && ` · Subtitles: ${screening.subtitles.toUpperCase()}`}</p><p className="muted">{screening.movie.duration_minutes} min · {screening.movie.age_rating}</p></div>
+              <div className="screening-copy"><p className="eyebrow">{screening.hall.cinema.city} · {screening.hall.cinema.name}</p><h2>{screening.movie.title}</h2><p className="muted">{screening.hall.cinema.address} · {screening.hall.name} · {screening.format} · {screening.language.toUpperCase()}{screening.subtitles && ` · Subtitles: ${screening.subtitles.toUpperCase()}`}</p><p className="muted">{screening.movie.duration_minutes} min · {screening.movie.age_rating}</p></div>
               <div className="screening-price">{new Intl.NumberFormat('en-IE', { style: 'currency', currency: 'EUR' }).format(Number(screening.price))}<span>per ticket</span></div>
               <a className="button screening-book" href={`/screenings/${screening.id}/checkout`}>Choose seats</a>
             </article>

@@ -9,6 +9,13 @@ class CinemaSeeder extends Seeder
 {
     public function run(): void
     {
-        Cinema::factory()->count(100)->create();
+        $cinemas = require database_path('data/cinemas.php');
+
+        foreach ($cinemas as [$name, $city, $address]) {
+            Cinema::updateOrCreate(
+                ['name' => $name, 'city' => $city],
+                ['address' => $address],
+            );
+        }
     }
 }
