@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\BookingController;
 use App\Http\Controllers\GenreController;
 use App\Http\Controllers\MovieController;
 use App\Http\Controllers\ScheduleController;
@@ -19,3 +20,7 @@ Route::get('/ping', fn () => response()->json(['message' => 'API works']));
 
 Route::get('/cinemas', [ScheduleController::class, 'cinemas']);
 Route::get('/screenings', [ScheduleController::class, 'index']);
+Route::get('/screenings/{screening}/checkout', [BookingController::class, 'show'])
+    ->where('screening', '[0-9]{1,9}');
+Route::post('/screenings/{screening}/bookings', [BookingController::class, 'store'])
+    ->where('screening', '[0-9]{1,9}')->middleware('throttle:30,1');

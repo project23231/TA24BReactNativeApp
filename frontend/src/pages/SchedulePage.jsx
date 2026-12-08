@@ -42,6 +42,7 @@ export default function SchedulePage() {
               <div className="screening-time"><time dateTime={screening.starts_at}>{cinemaTime(screening.starts_at)}</time><span>until {cinemaTime(screening.ends_at)}</span></div>
               <div className="screening-copy"><p className="eyebrow">{screening.hall.cinema.city} · {screening.hall.cinema.name}</p><h2>{screening.movie.title}</h2><p className="muted">{screening.hall.name} · {screening.format} · {screening.language.toUpperCase()}{screening.subtitles && ` · Subtitles: ${screening.subtitles.toUpperCase()}`}</p><p className="muted">{screening.movie.duration_minutes} min · {screening.movie.age_rating}</p></div>
               <div className="screening-price">{new Intl.NumberFormat('en-IE', { style: 'currency', currency: 'EUR' }).format(Number(screening.price))}<span>per ticket</span></div>
+              <a className="button screening-book" href={`/screenings/${screening.id}/checkout`}>Choose seats</a>
             </article>
           ))}</div>}
         <Pagination meta={screenings.data.meta} onChange={setPage} />

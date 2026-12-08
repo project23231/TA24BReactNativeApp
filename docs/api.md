@@ -130,4 +130,30 @@ Only scheduled screenings that have not started are returned, sorted by start
 time then ID. A date represents the half-open interval from local midnight to
 next local midnight, converted to UTC; DST boundaries are respected. Invalid
 dates/IDs/pages return 422; valid filters with no screenings return an empty list.
+
+## Ticket purchase
+
+`GET /api/screenings/{screening}/checkout` returns the screening, the unit price
+as `price_cents`, and the seats in its hall. Each seat has an `id`, a
+`row_number`, a `seat_number` and an `available` flag.
+
+`POST /api/screenings/{screening}/bookings` confirms a guest test purchase:
+
+```json
+{
+  "email": "guest@example.com",
+  "seat_ids": [15, 16],
+  "price_cents": 855
+}
+```
+
+Send the unit price shown during checkout. The server verifies it against the
+current price and calculates the total from the selected seats. A successful
+response is HTTP 201 and includes the booking `reference`, the `screening`,
+the booked seat positions and `total_cents`.
+
+Invalid input or seats outside the screening's hall return HTTP 422. A seat
+conflict, price change or closed screening returns HTTP 409. Booking and ticket
+records are saved together, and the database enforces one valid ticket per
+screening and seat.
 Page size defaults to 30 and may be 1–50.
