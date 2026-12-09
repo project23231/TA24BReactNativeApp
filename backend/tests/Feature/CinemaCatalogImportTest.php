@@ -22,12 +22,15 @@ class CinemaCatalogImportTest extends TestCase
 
         $flow = Movie::factory()->create(['title' => 'Flow', 'release_date' => '2024-01-01']);
         $customPoster = 'https://example.com/past-lives.jpg';
+        $customTrailer = 'https://example.com/past-lives-trailer';
         $pastLives = Movie::factory()->create([
             'title' => 'Past Lives',
             'release_date' => '2023-01-01',
             'poster_url' => $customPoster,
+            'trailer_url' => $customTrailer,
         ]);
         $posters = require database_path('data/movie-posters.php');
+        $trailers = require database_path('data/movie-trailers.php');
         $venues = require database_path('data/cinemas.php');
 
         $this->artisan('cinema:import-catalog')->assertSuccessful();
@@ -40,10 +43,17 @@ class CinemaCatalogImportTest extends TestCase
         $this->assertDatabaseCount('cinemas', count($venues));
         $posters['Past Lives'] = $customPoster;
         $this->assertEquals($posters, Movie::pluck('poster_url', 'title')->all());
-        $this->assertDatabaseHas('movies', ['id' => $pastLives->id, 'poster_url' => $customPoster]);
+        $trailers['Past Lives'] = $customTrailer;
+        $this->assertEquals($trailers, Movie::whereNotNull('trailer_url')->pluck('trailer_url', 'title')->all());
+        $this->assertDatabaseHas('movies', ['id' => $pastLives->id, 'poster_url' => $customPoster, 'trailer_url' => $customTrailer]);
         $this->getJson("/api/movies/{$flow->id}")->assertOk()
             ->assertJsonPath('data.release_date', '2024-05-22')
-            ->assertJsonPath('data.poster_url', $posters['Flow']);
+            ->assertJsonPath('data.poster_url', $posters['Flow'])
+            ->assertJsonPath('data.trailer_url', $trailers['Flow']);
+
+        $alien = Movie::where('title', 'Alien')->sole();
+        $this->getJson("/api/movies/{$alien->id}")->assertOk()
+            ->assertJsonPath('data.trailer_url', null);
     }
 
     public function test_local_import_replaces_faker_venue_and_keeps_screening_and_booked_seat(): void

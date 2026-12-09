@@ -13,6 +13,7 @@ class MovieSeeder extends Seeder
         $movies = require database_path('data/movies.php');
         $metadata ??= require database_path('data/movie-metadata.php');
         $posters = require database_path('data/movie-posters.php');
+        $trailers = require database_path('data/movie-trailers.php');
         $genreIds = Genre::pluck('id', 'name');
 
         foreach ($movies as [$title, $year, $ageRating, $genres, $description]) {
@@ -29,6 +30,9 @@ class MovieSeeder extends Seeder
             ]);
             if (blank($movie->poster_url)) {
                 $movie->poster_url = $posters[$title] ?? null;
+            }
+            if (blank($movie->trailer_url)) {
+                $movie->trailer_url = $trailers[$title] ?? null;
             }
             $movie->save();
 

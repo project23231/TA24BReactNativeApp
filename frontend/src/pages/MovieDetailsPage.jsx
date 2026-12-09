@@ -13,7 +13,8 @@ function backToMovies(event) {
 export default function MovieDetailsPage({ id }) {
   const { data, loading, error, retry } = useApi(`/movies/${id}`)
   const movie = data?.data
-  const trailer = /^https?:\/\//.test(movie?.trailer_url || '') ? movie.trailer_url : null
+  const trailer = movie?.trailer_url?.trim() ?? ''
+  const hasTrailer = /^https?:\/\//i.test(trailer) && URL.canParse(trailer)
   return (
     <section aria-labelledby="movie-heading">
       <a className="back-link" href="/" onClick={backToMovies}><span aria-hidden="true">←</span> All movies</a>
@@ -28,7 +29,10 @@ export default function MovieDetailsPage({ id }) {
             <p className="description">{movie.description}</p>
             <div className="detail-actions">
               <a className="button" href={`/schedule?movie_id=${movie.id}`}>Find a screening</a>
-              {trailer && <a className="button secondary" href={trailer} target="_blank" rel="noopener noreferrer">Watch trailer <span aria-hidden="true">↗</span></a>}
+              {hasTrailer && <>
+                <a className="button secondary" href={trailer} target="_blank" rel="noopener noreferrer" aria-describedby="trailer-tab">Watch trailer <span aria-hidden="true">↗</span></a>
+                <span id="trailer-tab" hidden>Opens in a new tab.</span>
+              </>}
             </div>
           </div>
         </div>

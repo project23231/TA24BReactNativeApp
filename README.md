@@ -158,6 +158,9 @@ empty poster URLs with [Stremio images](https://stremio.github.io/stremio-addon-
 matched by IMDb ID. It preserves existing movie IDs, posters and trailers. The browser
 loads each poster from the image host and shows a title card if an image is unavailable.
 
+The catalog also includes links to official trailers. When a movie has a trailer,
+**Watch trailer** opens it in a new tab and keeps the movie details open.
+
 If PHP on Windows has no CA bundle configured, set `WIKIDATA_CA_BUNDLE` in the
 backend `.env` to the absolute path of a trusted PEM bundle, such as the
 [Mozilla CA bundle provided by curl](https://curl.se/docs/caextract.html).
