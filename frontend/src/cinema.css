@@ -11,6 +11,20 @@ button:disabled { opacity: .35; cursor: default; }
 .brand { font-size: 28px; letter-spacing: -1.6px; font-weight: 900; white-space: nowrap; }
 .brand span { color: #ddba68; }
 .brand i { font-style: normal; font-size: 10px; margin-left: 6px; color: #ddba68; }
+.brand-introducing { position: relative; z-index: 31; pointer-events: none; }
+.cinema-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  background:
+    radial-gradient(ellipse at 50% 47%, #393024 0%, #171719 40%, transparent 76%),
+    #101215;
+  animation: cinema-intro-reveal var(--intro-duration) linear both;
+}
+@keyframes cinema-intro-reveal {
+  0%, 53% { opacity: 1; }
+  100% { opacity: 0; }
+}
 .site-header nav { display: flex; gap: 28px; }
 .site-header nav a { padding: 7px 0; color: #a9abb2; font-size: 14px; }
 .site-header nav a[aria-current=page] { border-bottom: 2px solid #ddba68; color: #f1d9a2; }
